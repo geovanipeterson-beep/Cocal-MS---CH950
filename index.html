@@ -3,6 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1D1D1B">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CH950">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <title>COCAL MS - CH950 · Manutenção preventiva e inspeção</title>
 <meta name="claude:search" content="Guia interativo em 3D da colhedora de cana John Deere CH950 para mecânicos fazerem a preventiva. Lista o plano de manutenção por intervalo de horas e tipo de plano, com o passo a passo de cada tarefa animado na máquina: engraxar, trocar filtro, drenar óleo, apertar parafusos em cruz. A máquina verde abre em corte para mostrar peças por dentro. Outra visão traz óleos, volumes, filtros com SAP e pontos de torque, no padrão de marca Cocal.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -137,6 +145,10 @@ body.home #homeBtn{cursor:default}
         <b>Torques</b><span class="d">Valor, local e sequência de aperto de cada parafuso</span><span class="st" id="st-torque"></span>
       </button>
     </div>
+    <div id="inst" hidden>
+      <div><b>Use como aplicativo</b><span id="instTxt">Instale no celular para abrir com um toque, mesmo sem internet.</span></div>
+      <button type="button" id="instBtn" hidden>Instalar</button>
+    </div>
     <details class="safe hsafe"><summary>Antes de qualquer serviço: segurança e bloqueio</summary><ol id="hsafe"></ol></details>
     <p class="foot">Fontes: plano de manutenção e SAPs da Cocal, manuais John Deere da CH950, catálogo de peças do chassi 1NWC950HCST250035 e POPs de manutenção. O modelo 3D é esquemático: mostra onde fica cada ponto e o que fazer, não substitui o manual.</p>
   </div>
@@ -165,6 +177,10 @@ body.home #app{display:none}
 .card b{font-size:18px;font-weight:800;line-height:1.15}
 .card .d{font-size:13.5px;color:var(--soft);line-height:1.35}
 .card .st{margin-top:auto;padding-top:6px;font:700 12.5px/1.3 var(--slab);color:var(--ink)}
+#inst{display:flex;align-items:center;gap:14px;margin-top:18px;padding:14px 16px;border-radius:10px;background:#1D1D1B;color:#fff}
+#inst[hidden]{display:none}#inst div{flex:1;display:flex;flex-direction:column;gap:2px;font-size:14px;line-height:1.35}#inst b{font-size:15.5px}
+#instBtn{flex:none;border:0;border-radius:999px;background:#76B82A;color:#fff;font-weight:700;font-size:15px;padding:11px 20px;min-height:44px}
+#instBtn[hidden]{display:none}
 .hsafe{margin-top:18px}
 .foot{margin:16px 2px 0;font-size:12.5px;color:var(--soft)}
 @media(max-width:860px){
@@ -2427,6 +2443,19 @@ window.S = {};
   window.addEventListener('resize', inset);
 }
 
+</script>
+<script>
+{ /* modo aplicativo: guarda a página para uso sem internet e oferece a instalação */
+  const box = document.getElementById('inst'), btn = document.getElementById('instBtn'), txt = document.getElementById('instTxt');
+  const solo = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
+  let ev = null;
+  addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); ev = e; if (!solo) { box.hidden = false; btn.hidden = false; } });
+  btn.addEventListener('click', async () => { if (!ev) return; ev.prompt(); try { await ev.userChoice; } catch (e) {} ev = null; box.hidden = true; });
+  addEventListener('appinstalled', () => { box.hidden = true; });
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (ios && !solo) { txt.textContent = 'No Safari, toque em Compartilhar (quadrado com a seta) e depois em “Adicionar à Tela de Início”. Depois abre mesmo sem internet.'; box.hidden = false; }
+}
 </script>
 </body>
 </html>

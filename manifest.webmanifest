@@ -1,0 +1,16 @@
+{
+  "name": "CH950 · Manutenção Cocal",
+  "short_name": "CH950",
+  "description": "Plano de manutenção, inspeção, óleos, filtros e torques da colhedora John Deere CH950 com a máquina em 3D.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ECEDEB",
+  "theme_color": "#1D1D1B",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
