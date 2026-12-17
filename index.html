@@ -55,7 +55,6 @@ body.home #homeBtn{cursor:default}
   <div class="ttl"><b>Colhedora John Deere CH950</b><span>Manutenção preventiva e inspeção · Engenharia de Confiabilidade</span></div>
   <nav id="tabs" aria-label="Seções">
     <button type="button" data-sec="lub" aria-pressed="false">Lubrificação</button>
-    <button type="button" data-sec="p50" aria-pressed="false">Plano 50 h</button>
     <button type="button" data-sec="prev" aria-pressed="false">Preventiva</button>
     <button type="button" data-sec="insp" aria-pressed="false">Inspeção</button>
     <button type="button" data-sec="oleos" aria-pressed="false">Óleos e filtros</button>
@@ -129,13 +128,9 @@ body.home #homeBtn{cursor:default}
         <span class="ic"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4c5 7 8 11 8 15a8 8 0 0 1-16 0c0-4 3-8 8-15z"/><path d="M12.5 20.5a3.5 3.5 0 0 0 3.5 3.5" class="ln"/></svg></span>
         <b>Lubrificação</b><span class="d">Rota de graxa: cada graxeira na máquina, a cada 25 h, 50 h, 250 h e 1.000 h</span><span class="st" id="st-lub"></span>
       </button>
-      <button type="button" class="card" data-sec="p50" style="--c:#4E8A1E;--ci:#fff">
-        <span class="ic"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="6" width="18" height="22" rx="3" class="ln"/><rect x="12" y="3.5" width="8" height="5" rx="1.5"/><path d="M11 15l2.5 2.5L18 13M11 22.5h10" class="ln"/></svg></span>
-        <b>Plano de 50 h</b><span class="d">Níveis, limpezas, inspeções e ajustes a cada 50 h</span><span class="st" id="st-p50"></span>
-      </button>
       <button type="button" class="card" data-sec="prev" style="--c:#30515F;--ci:#fff">
         <span class="ic"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M21.5 4.5a6.5 6.5 0 0 0-6.2 8.4L5 23.2a2.6 2.6 0 0 0 3.7 3.7L19 16.6a6.5 6.5 0 0 0 8.4-6.2l-3.6 3.6-3.6-1-1-3.6z"/></svg></span>
-        <b>Preventiva</b><span class="d">Trocas, torques, coletas e revisões por horímetro</span><span class="st" id="st-prev"></span>
+        <b>Preventiva</b><span class="d">Plano de 50 h, trocas, torques, coletas e revisões por horímetro</span><span class="st" id="st-prev"></span>
       </button>
       <button type="button" class="card" data-sec="insp" style="--c:#FFCC00;--ci:#1D1D1B">
         <span class="ic"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="14" cy="14" r="8" class="ln"/><path d="M20 20l7 7" class="ln"/><path d="M10.5 14l2.5 2.5 5-5" class="ln"/></svg></span>
@@ -145,7 +140,7 @@ body.home #homeBtn{cursor:default}
         <span class="ic"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="10" y="9" width="12" height="18" rx="3"/><rect x="12" y="5" width="8" height="4" rx="1"/><path d="M13 14h6M13 18h6M13 22h6" class="ln"/></svg></span>
         <b>Óleos e filtros</b><span class="d">Óleo, volume e SAP de cada compartimento e dos filtros</span><span class="st" id="st-oleos"></span>
       </button>
-      <button type="button" class="card" data-sec="torque" style="--c:#3D3B42;--ci:#FFCC00">
+      <button type="button" class="card wide" data-sec="torque" style="--c:#3D3B42;--ci:#FFCC00">
         <span class="ic"><svg viewBox="0 0 32 32" aria-hidden="true"><path class="ln" d="M16 6.5l8.2 4.75v9.5L16 25.5l-8.2-4.75v-9.5z"/><circle class="ln" cx="16" cy="16" r="3.4"/><path class="ln" d="M22.6 3.6a13.5 13.5 0 0 1 6.6 9.4M29.2 13l-3.4-1.1M29.2 13l1-3.5"/></svg></span>
         <b>Torques</b><span class="d">Valor, local e sequência de aperto de cada parafuso</span><span class="st" id="st-torque"></span>
       </button>
@@ -155,7 +150,7 @@ body.home #homeBtn{cursor:default}
       <button type="button" id="instBtn" hidden>Instalar</button>
     </div>
     <details class="safe hsafe"><summary>Antes de qualquer serviço: segurança e bloqueio</summary><ol id="hsafe"></ol></details>
-    <p class="ver">Versão <b>17/12/2026 · 2</b></p>
+    <p class="ver">Versão <b>17/12/2026 · 3</b></p>
     <p class="foot">Fontes: plano de manutenção e SAPs da Cocal, manuais John Deere da CH950, catálogo de peças do chassi 1NWC950HCST250035 e procedimentos de manutenção. O modelo 3D é esquemático: mostra onde fica cada ponto e o que fazer, não substitui o manual.</p>
   </div>
 </section>
@@ -171,7 +166,7 @@ body.home #app{display:none}
 .htxt h1{font-size:34px;line-height:1.08;font-weight:800;margin:0 0 10px}
 .htxt p:last-child{margin:0;font-size:15.5px;color:#3D3B42}
 .hq{font:700 17px/1.2 var(--slab);margin:22px 2px 12px}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
 .card{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;border:1px solid var(--rule);border-radius:10px;background:var(--paper);padding:16px 16px 14px;min-height:178px;box-shadow:0 1px 2px rgba(0,0,0,.05);transition:transform .12s,box-shadow .12s}
 .card::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;border-radius:10px 10px 0 0;background:var(--c)}
 .card:hover{box-shadow:0 6px 18px rgba(0,0,0,.12);transform:translateY(-2px)}
@@ -426,7 +421,7 @@ window.D = {};
 
   // Interval stops, smallest to largest. h = hours, d = days (coluna 'Dia' da planilha = Sim), i = plano de inspeção, separado.
   D.STOPS = [
-    { id: 'h50', grp: 'h', h: 50, tp: 'PLB', label: '50 h' },
+    { id: 'h50', grp: 'h', h: 50, tp: 'PLB', label: '50 h', sub: 'plano básico' },
     { id: 'h250', grp: 'h', h: 250, tp: 'MPP', label: '250 h' },
     { id: 'h500', grp: 'h', h: 500, tp: 'MPP', label: '500 h' },
     { id: 'h1000', grp: 'h', h: 1000, tp: 'MPP', label: '1.000 h' },
@@ -1982,8 +1977,7 @@ window.S = {};
   // seções da página inicial: cada uma abre o 3D só com os seus intervalos
   const SECS = {
     lub: { n: 'Lubrificação', view: 'lub', first: 'l25' },
-    p50: { n: 'Plano de 50 h', tp: ['PLB'], view: 'plano', first: 'h50' },
-    prev: { n: 'Preventiva', tp: ['MPP', 'MTR', 'MSS'], view: 'plano', first: 'h250' },
+    prev: { n: 'Preventiva', tp: ['PLB', 'MPP', 'MTR', 'MSS'], view: 'plano', first: 'h50' },
     insp: { n: 'Inspeção', tp: ['INS'], view: 'plano', first: 'i250' },
     oleos: { n: 'Óleos e filtros', view: 'sistemas', first: 'resumo' },
     torque: { n: 'Torques', view: 'sistemas', first: 'torque' }
@@ -2457,7 +2451,6 @@ window.S = {};
     const n = (tps) => TASKS.filter((t) => tps.includes(t.tp)).length;
     const pv = STOPS.filter((s) => SECS.prev.tp.includes(s.tp));
     $('#st-lub').textContent = D.LUBP.length + ' pontos · ' + D.LUBP.reduce((a, p) => a + p.q, 0) + ' graxeiras · 25 h a 1.000 h';
-    $('#st-p50').textContent = TASKS.filter((t) => t.tp === 'PLB' && t.h === 50).length + ' tarefas · a cada 50 h';
     const ph = pv.filter((s) => s.grp === 'h').map((s) => s.h), nf = (x) => x.toLocaleString('pt-BR');
     $('#st-prev').textContent = pv.length + ' intervalos · ' + nf(Math.min(...ph)) + ' h a ' + nf(Math.max(...ph)) + ' h e 180 dias';
     $('#st-insp').textContent = n(['INS']) + ' atividades · a cada 250 h';
